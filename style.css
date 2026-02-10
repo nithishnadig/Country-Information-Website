@@ -1,0 +1,435 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+  color: white;
+  background: #000;
+  transition: color 0.3s ease;
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.75)),
+    url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1600&q=80")
+      center / cover no-repeat;
+  filter: blur(6px) brightness(0.45);
+  z-index: -2;
+  transition: filter 0.4s ease;
+}
+
+
+body.dark {
+  color: white;
+}
+
+body.dark::before {
+  filter: blur(6px) brightness(0.45);
+}
+
+
+body.light {
+  color: #111;
+}
+
+body.light::before {
+  filter: blur(6px) brightness(0.85);
+}
+
+
+.header {
+  padding: 20px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+ 
+  transition: transform 0.35s ease, 
+              opacity 0.35s ease, 
+              box-shadow 0.35s ease;
+}
+
+.logo {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+
+.header.scrolled {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.controls input,
+.controls select,
+.controls button {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+.controls input,
+.controls select {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.controls button {
+  background: #111;
+  color: white;
+  cursor: pointer;
+}
+
+.countries {
+  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 30px;
+}
+
+
+.country-card {
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(18px);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.country-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+}
+
+.country-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+
+.country-info {
+  padding: 16px;
+  color: white;
+}
+
+.country-info h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.country-info p {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+
+.details {
+  padding: 40px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.details-card {
+  display: flex;
+  gap: 40px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 30px;
+  color: white;
+}
+
+.details-card img {
+  width: 320px;
+  border-radius: 16px;
+}
+
+.details-info p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.border-btn {
+  display: inline-block;
+  margin: 6px 6px 0 0;
+  padding: 6px 12px;
+  background: #111;
+  color: white;
+  text-decoration: none;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+
+body.light .country-card,
+body.light .details-card {
+  background: rgba(255, 255, 255, 0.85);
+  color: #111;
+}
+
+body.light .country-info {
+  color: #111;
+}
+
+body.light .border-btn {
+  background: #4f46e5;
+}
+
+
+
+.details {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px;
+}
+
+.details-card {
+  display: flex;
+  gap: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  padding: 30px;
+  color: #ffffff;
+}
+
+.details-card img {
+  width: 320px;
+  max-width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.details-info {
+  flex: 1;
+}
+
+.details-info h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.details-info p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+
+
+.back-btn {
+  text-decoration: none;
+  color: white;
+  background: #111;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.back-btn:hover {
+  background: #333;
+}
+
+
+
+body.light .details-card {
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+}
+
+body.light .back-btn {
+  background: #4f46e5;
+  color: white;
+}
+
+
+
+@media (max-width: 768px) {
+  .details {
+    padding: 20px;
+  }
+
+  .details-card {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .details-card img {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .details-info h2 {
+    font-size: 22px;
+  }
+}
+
+
+
+
+.header {
+  transition: transform 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
+}
+
+
+.header.scrolled {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+
+
+
+@media (max-width: 600px) {
+  .countries {
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .country-card img {
+    height: 70px; 
+  }
+
+  .country-info {
+    padding: 6px;
+  }
+
+  .country-info h3 {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  .country-info p {
+    font-size: 10px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 600px) {
+  .details {
+    padding: 70px 12px 16px;
+  }
+
+  .details-card {
+    padding: 14px;
+    gap: 12px;
+    border-radius: 14px;
+  }
+
+  .details-card img {
+    width: 100%;
+    max-width: 220px;
+    margin: auto;
+    border-radius: 12px;
+  }
+
+  .details-info h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .details-info p {
+    font-size: 13px;
+    margin: 4px 0;
+    line-height: 1.4;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .details {
+    padding: 90px 16px 20px; 
+  }
+
+  .details-card {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .details-card img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+  }
+
+  .details-info {
+    width: 100%;
+    text-align: left;
+  }
+
+
+ .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .controls {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+
+ 
+  .controls input {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+
+  .controls select {
+    display: block;
+  }
+  .controls button {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .controls input {
+    width: 100%;
+    max-width: 100%;
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .countries {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

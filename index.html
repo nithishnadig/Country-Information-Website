@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Country Explorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Country Information Website using REST Countries API">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+
+<body class="dark">
+
+  
+  <div class="earth-bg"></div>
+
+  <header class="header" id="navbar">
+    <h1 class="logo">🌍 Country Explorer</h1>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search country...">
+
+      <select id="regionFilter">
+        <option value="all">All Regions</option>
+        <option value="Africa">Africa</option>
+        <option value="Americas">Americas</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="Oceania">Oceania</option>
+      </select>
+
+      <button onclick="toggleDark()">🌙</button>
+    </div>
+  </header>
+
+  <main>
+
+   
+    <section class="countries" id="country-list"></section>
+
+   
+    <section class="country-details">
+      <div id="countryContainer"></div>
+      <div id="leaderInfo"></div>
+      <div id="newsContainer"></div>
+      <div id="placesContainer"></div>
+    </section>
+
+  </main>
+
+ 
+  <footer class="footer">
+    <p>
+      Images provided by
+      <a href="https://unsplash.com" target="_blank">Unsplash</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
